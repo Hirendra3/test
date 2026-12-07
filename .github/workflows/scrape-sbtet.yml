@@ -10,68 +10,75 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch SBTET TS/AP district institute lists
-        run: |
-          mkdir -p pages
-          ts="adilabad hyderabad karimnagar khammam mahabubnagar medak nalgonda nizamabad rangareddy ranga-reddy warangal"
-          ap="west-godavari visakhapatnam srikakulam prakasam nellore anantapur chittoor cuddapah kurnool east-godavari guntur krishna vizianagaram"
-          for d in $ts; do
-            for i in 1 2 3; do
-              curl -sL --compressed --max-time 60 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" \
-                "https://resultsnew.com/typewriting-shorthand-$d/" -o "pages/ts-$d.html" && break
-              sleep 3
-            done
-          done
-          for d in $ap; do
-            for i in 1 2 3; do
-              curl -sL --compressed --max-time 60 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" \
-                "https://resultsnew.com/apsbtet-$d/" -o "pages/ap-$d.html" && break
-              sleep 3
-            done
-          done
-          wc -c pages/* | tail -30
-      - name: Parse and commit
+      - name: Fetch + parse + commit SBTET TS/AP lists (live + Wayback fallback)
         run: |
           python3 - <<'PYEOF'
-          import re, csv, html, glob, os
+          import re, csv, html, subprocess, os
 
-          out, dbg = [], []
-          seen = set()
-          for path in sorted(glob.glob('pages/*.html')):
-              slug = os.path.basename(path)[:-5]
-              state = 'Telangana' if slug.startswith('ts-') else 'Andhra Pradesh'
-              dist = slug.split('-', 1)[1].replace('-', ' ').title()
-              raw = open(path, encoding='utf-8', errors='replace').read()
-              size = len(raw)
-              if size < 5000 or 'Institute Name' not in raw:
-                  dbg.append('%s: SKIP (size=%d, has_name=%s)' % (slug, size, 'Institute Name' in raw))
-                  continue
-              text = re.sub(r'<[^>]+>', ' ', raw)
-              text = html.unescape(text).replace('\xa0', ' ')
-              text = re.sub(r'\s+', ' ', text)
-              m = re.search(r'(?:total|found)\s+(\d+)\s+Typewriting', text)
-              expected = m.group(1) if m else '?'
-              parts = re.split(r'Institute Name\s*:\s*', text)
-              n = 0
-              for part in parts[1:]:
-                  name = re.split(r'Address\s*:|Institute Code|S\.?No\.?|State Board of Technical', part)[0].strip()
-                  addr = ''
-                  am = re.search(r'Address\s*:\s*(.*?)(?=\s*S\.?No\.?|\s*Institute Code|\s*Institute Name|\s*State Board of Technical|$)', part)
-                  if am:
-                      addr = am.group(1).strip()
-                  cm = re.search(r'Institute Code\s*:\s*(\d+)', part)
-                  code = cm.group(1) if cm else ''
-                  name = re.sub(r'\s+', ' ', name).strip(' ,.')
-                  addr = re.sub(r'\s+', ' ', addr).strip(' ,.')
-                  if not name or len(name) < 4 or name.upper().startswith('ADDRESS'):
+          ts_slugs = ['adilabad','hyderabad','karimnagar','khammam','mahabubnagar','medak',
+                      'nalgonda','nizamabad','rangareddy','ranga-reddy','warangal']
+          ap_slugs = ['west-godavari','visakhapatnam','srikakulam','prakasam','nellore','anantapur',
+                      'chittoor','cuddapah','kurnool','east-godavari','guntur','krishna','vizianagaram']
+
+          UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+
+          def fetch(url):
+              try:
+                  r = subprocess.run(['curl','-sL','--compressed','--max-time','90','-A',UA,url],
+                                     capture_output=True)
+                  return r.stdout.decode('utf-8','replace')
+              except Exception as e:
+                  return ''
+
+          def urls_for(prefix, slug):
+              base = 'https://resultsnew.com/%s%s/' % (prefix, slug)
+              out = [base]
+              for y in (2023, 2022, 2021, 2020, 2019, 2018):
+                  out.append('https://web.archive.org/web/%did_/%s' % (y, base))
+              return out
+
+          out, dbg, seen = [], [], set()
+          for state, prefix, slugs in [('Telangana','typewriting-shorthand-',ts_slugs),
+                                       ('Andhra Pradesh','apsbtet-',ap_slugs)]:
+              for slug in slugs:
+                  dist = slug.replace('-',' ').title()
+                  got = ''
+                  for url in urls_for(prefix, slug):
+                      txt = fetch(url)
+                      if len(txt) > 5000 and 'Institute Name' in txt:
+                          got = txt
+                          dbg.append('%s%s: OK via %s (%d bytes)' % (prefix, slug, url[:60], len(txt)))
+                          break
+                      else:
+                          dbg.append('%s%s: miss via %s (%d bytes)' % (prefix, slug, url[:70], len(txt)))
+                  if not got:
                       continue
-                  key = (state, name.upper()[:40])
-                  if key in seen:
-                      continue
-                  seen.add(key)
-                  out.append([state, dist, code, name, addr])
-                  n += 1
-              dbg.append('%s: %d rows parsed (expected %s), size=%d' % (slug, n, expected, size))
+                  text = re.sub(r'<[^>]+>', ' ', got)
+                  text = html.unescape(text).replace('\xa0', ' ')
+                  text = re.sub(r'\s+', ' ', text)
+                  m = re.search(r'(?:total|found)\s+(\d+)\s+Typewriting', text)
+                  expected = m.group(1) if m else '?'
+                  parts = re.split(r'Institute Name\s*:\s*', text)
+                  n = 0
+                  for part in parts[1:]:
+                      name = re.split(r'Address\s*:|Institute Code|S\.?No\.?|State Board of Technical', part)[0].strip()
+                      addr = ''
+                      am = re.search(r'Address\s*:\s*(.*?)(?=\s*S\.?No\.?|\s*Institute Code|\s*Institute Name|\s*State Board of Technical|$)', part)
+                      if am:
+                          addr = am.group(1).strip()
+                      cm = re.search(r'Institute Code\s*:\s*(\d+)', part)
+                      code = cm.group(1) if cm else ''
+                      name = re.sub(r'\s+', ' ', name).strip(' ,.')
+                      addr = re.sub(r'\s+', ' ', addr).strip(' ,.')
+                      if not name or len(name) < 4 or name.upper().startswith('ADDRESS'):
+                          continue
+                      key = (state, name.upper()[:40])
+                      if key in seen:
+                          continue
+                      seen.add(key)
+                      out.append([state, dist, code, name, addr])
+                      n += 1
+                  dbg.append('  -> %d rows parsed (expected %s)' % (n, expected))
 
           with open('twsh-institutes-sbtet.csv', 'w', newline='', encoding='utf-8') as f:
               w = csv.writer(f)
@@ -79,10 +86,8 @@ jobs:
               w.writerows(out)
           dbg.append('TOTAL ROWS: %d' % len(out))
           open('scrape2-debug.txt', 'w', encoding='utf-8').write('\n'.join(dbg))
-          print('\n'.join(dbg))
+          print('\n'.join(dbg[-40:]))
           PYEOF
-      - name: Commit results back to branch
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add twsh-institutes-sbtet.csv scrape2-debug.txt

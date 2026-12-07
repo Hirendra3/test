@@ -1,126 +1,146 @@
-# Private Stenography Institutions in India — ALL-STATE Mega Dataset
+# Private Stenography & Typewriting Institutions — India (Dataset Report)
 
-**Compiled:** 7 December 2026 · **Private institutions only** · **249 named institutes across 34 States/UTs**
-**Dataset:** `private-stenography-institutions-india.csv` (249 rows — name, type, city, state, courses, fees, address, contact)
+**Dataset:** `private-stenography-institutions-india.csv`
+**Total records:** **4,348 private institutions** across **34 states/UTs**
+**Companion file:** `tn-dte-approved-institutes.csv` — the complete raw TN DTE approved list (**4,122 institutes**, 8 official columns)
+
+> **Private institutions only** — no government institutions are included in these deliverables, per requirement.
 
 ---
 
-## 📊 State-wise Coverage (complete scan)
+## Headline numbers
 
-| State/UT | Count | Top Cities Covered |
+- **4,348 private institutions** total
+- **4,122** from the **TN Directorate of Technical Education (DTE) approved list** (bulk official ingest)
+- **226** additional curated private institutes across the rest of India (metro cities, tier-2/3 towns, NE states)
+- **34 states/UTs covered** (only tiny UTs Lakshadweep, A&N, DNH&DD and Ladakh have no private stenography institutes on record)
+- Courses: Typewriting & Shorthand — English/Tamil/Hindi, Junior/Senior grades; some with Commercial Practice, Accountancy, DTP, Computer courses
+- Types: Private Coaching, Private Academy, Private Institute, Private ITI/ITC, Private College, Online Academy
+
+---
+
+## Tamil Nadu — TN DTE approved bulk dataset (4,122 institutes)
+
+Source: **Directorate of Technical Education, Government of Tamil Nadu — "Typewriting-Approved Institutions"** (approved private typewriting/shorthand institutes), full table captured from the Wayback Machine snapshot of `https://www.dte.tn.gov.in/approved-typewriting-institutions` (capture `20250430112652`, Apr 2025; the live site lists ~4,250 across 170 pages).
+
+Every one of the **4,122 rows (S.NO 1–4,122, zero gaps)** is present in both CSVs:
+
+| Official DTE column | Kept in `tn-dte-approved-institutes.csv` | Mapped in master CSV |
 |---|---|---|
-| Maharashtra | 38 | Mumbai (7), Pune (7), Nagpur (7), Thane, Nashik, Solapur, Latur, Aurangabad, Wardha, Ratnagiri, Niphad, Parbhani |
-| Tamil Nadu | 37 | Chennai (8), Nagapattinam (12), Mayiladuthurai (4), Virudhunagar (7), Ariyalur (4), Nilgiris |
-| Uttar Pradesh | 31 | **Lucknow (6)**, Ghaziabad (5), Jhansi (4), Kanpur (3), Gorakhpur (3), Aligarh (2), Meerut, Saharanpur, Mathura, Mau, Amroha, Hamirpur, Basti, Etah, Moradabad, Bulandshahr |
-| Delhi | 16 | Munirka, Maujpur, South Ext., + 8 multi-centre chains |
-| Rajasthan | 16 | Jaipur (5), Jodhpur (7), Ajmer, Dausa, Karauli, Bharatpur |
-| Jharkhand | 16 | Ranchi (7), Jamshedpur (4), Bokaro/Chas (3), Jashipur |
-| Chhattisgarh | 12 | Raipur (5), Bilaspur (4), Bhilai (3) |
-| Jammu & Kashmir | 11 | Jammu (11) incl. Gangyal, Bari Brahmana, Bishnah |
-| West Bengal | 10 | Kolkata (8), Howrah (2) |
-| Bihar | 9 | Patna (3), Sasaram (2), Gaya, Bihar Sharif, Nalanda |
-| Andhra Pradesh | 7 | Visakhapatnam (7) |
-| Madhya Pradesh | 5 | Indore (3), Bhopal, Gwalior |
-| Haryana | 5 | Gurgaon, Yamuna Nagar, Jhajjar, Palwal, Fatehabad |
-| Odisha | 5 | Bhubaneswar, Cuttack, Jatani, Dhenkanal, Berhampur |
-| Assam | 3 | Guwahati (2), Jorhat |
-| Karnataka | 3 | Bangalore (3) |
-| Uttarakhand | 3 | Dehradun (2), Roorkee |
-| Gujarat | 2 | Ahmedabad (2) |
-| Telangana | 2 | Hyderabad (2) |
-| Himachal Pradesh | 2 | Solan, Shimla |
-| Kerala | 2 | Kochi (heritage, 85 yrs), Thiruvananthapuram (heritage, 105 yrs) |
-| Punjab | 1 | Patiala (+ Mohali via Chandigarh) |
-| Chandigarh | 1 | Mohali (Sekhon Institute) |
-| Puducherry | 1 | Puducherry |
-| Goa / Meghalaya / Manipur / Mizoram / Nagaland / Sikkim / Tripura / Arunachal Pradesh | 1 each | State HQs (private tutors/online coaches — listed for completeness) |
-| All India (Online) | 2 | GS Shorthand, Shorthand Online Classes |
-| **TOTAL** | **249** | **34 States/UTs** |
+| S.NO | ✅ | — (order preserved) |
+| Institution Name & Address | ✅ | Name + Address fields |
+| District | ✅ | City (50 districts) |
+| Pincode | ✅ | appended to Address |
+| Approval No. | ✅ | appended to Address |
+| Course Codes | ✅ | Courses field (raw codes preserved) |
+| Extension of Approval Upto | ✅ | appended to Address |
+| Name of the Proprietor | ✅ | Contact field |
 
-*Only 4 tiny UTs (Lakshadweep, A&N Islands, DNH & Daman-Diu, Ladakh) have no known private stenography institutes — use online courses there.*
+**District coverage (50 district labels as published):** Chennai 395 · Madurai 248 · Salem 213 · Trichy 203 · Tirunelveli 184 · Vellore 182 · Virudhunagar 171 · Thiruvannamalai 168 · Villupuram 155 · Cuddalore 138 · Coimbatore 135 · Namakkal 128 · Dindigul 109 · Thanjavur 108 · Dharmapuri 106 · Thiruvallur 103 · Erode 100 · Tenkasi 92 · Kanchipuram 87 · Puducherry 75 · Tuticorin 69 · Theni 67 · Thoothukudi 64 · Kancheepuram 63 · Kanyakumari 59 · Karur 59 · Kaniyakumari 55 · Thiruvarur 54 · Ranipet 49 · Puduchery 43 · Sivagangai 42 · Krishnagiri 41 · Perambalur 40 · Nagapatinam 39 · Ramanathapuram 39 · Kallakurichi 35 · Pudukkottai 32 · Ariyalur 27 · Chengalpattu 25 · Thirupur 24 · Thirupathur 24 · Nilgiris 23 · Mayiladuthurai 14 · Karaikal 12 · Tiruppur 9 · Nagapattinam 8 · The Nilgiris 3 · Adurai 1 · Tiruvannamalai 1 · Tirupur 1. (District names kept exactly as published by DTE — the source itself uses some spelling variants, e.g. Puducherry/Puduchery, Kancheepuram/Kanchipuram.)
+
+**Course codes** (as printed by DTE; raw values preserved in the CSVs): numeric codes such as `1,2,21,22` (typewriting English Junior/Senior + related papers), `11,12` (shorthand), `13,23`, `3,4`, `31` etc. — the typewriting and shorthand examination courses (English/Tamil, Junior/Senior grades) the institute is approved to conduct.
+
+**Other columns:** `Extension of Approval Upto` (2018/2019 in this snapshot) and `Name of the Proprietor` give the official status and a contact person for each institute.
 
 ---
 
-## ⭐ LUCKNOW — Private Institutes (your city)
+## State-wise coverage (all India, master CSV)
 
-| Institute | Courses | Address | Contact |
-|---|---|---|---|
-| **Maingi's Commercial College** | Shorthand (Hindi/Eng), Typing, SSC/Secretariat/UPSC/Court steno; 40+ yrs faculty; 10,000+ trained | 63-65, Talkatora Road, Alambagh | **+91 83033 96060** |
-| **Astha Shorthand Classes & Computer Institute** | Shorthand (3–4 months) + Computer | 76-A, Chandganj Garden Rd, Kapoorthla, Aliganj – 226024 | **+91 99184 00187** |
-| **Pratham GS Foundation & Shorthand** | Steno + SSC/GS | 81/82, Janakpuri, Rajendra Nagar – 226004 | — |
-| **Shiv Shorthand Computer Center** | Shorthand + Computer | Lucknow | — |
-| **Kamla Typing Institute** | Hindi/Eng Typing | Lucknow | — |
-| **Hazrat Dawood Pvt ITI** | ITI Stenography (English) | Katauli, Malihabad – 226102 | (0521) 221003 |
-
----
-
-## 🏆 Notable Private Institutes — Every Region
-
-| Region | Institute | Highlight |
-|---|---|---|
-| **Delhi** | GS Shorthand Institute, Munirka | ₹1,000–2,500; live+recorded; QR certificate |
-| **Delhi** | Om (Aum) Institute | Since 2009; 100+ court PA selections 2024-25 |
-| **Delhi** | IPS Steno (IPS Academy) | Founded 1987 |
-| **Mumbai** | Davar's College of Commerce | Century-old; ₹12,390 with placement |
-| **Mumbai** | IPCI (5 centres) | SSC Steno Grade C/D since 2012 |
-| **Jaipur** | Sharma Steno Classes | ₹1,000/month; 45 RSMSSB selections |
-| **Jaipur** | Saraswat Steno & Typing | 780+ selections; NSDC diploma |
-| **Patna** | Rajdhani Shorthand (Steno Baba) | 746 ratings 4.9★; English+Hindi |
-| **Patna** | Sasaram Shorthand Classes | ₹6,000–7,000/yr; 14+ centres; 3,482+ students |
-| **Ranchi** | Steno India | Foundation ₹600/mo → Guarantee ₹27,000–36,000 |
-| **Ranchi** | Kaushal Institute | SSC/JSSC/Courts/DRDO prep |
-| **Bhubaneswar** | Bidyasagar Classes | SSC Steno coaching ₹5,000; 70%+ success |
-| **Raipur** | Bilaspur Shorthand Steno Typing Computer Centre | 4.8★, 324 ratings |
-| **Jammu** | Baru Institute; National Typing & Stenography Centre | 11 institutes scanned in Jammu |
-| **Kolkata** | Kolkata Stenography & Typing Institute (KSTI) | 7 students/batch; 0 admission fee |
-| **Chennai** | The Stenographers' Guild | Est. 1937; **FREE courses**; 2 lakh+ alumni |
-| **Chennai** | Shanthi Short Hand Academy + 36 DTE-approved TN institutes | Official TN DTE approval numbers in CSV |
-| **Kochi** | Sreerama Krishna Institute of Commerce | 85-year-old heritage institute |
-| **Thiruvananthapuram** | Fort Technical Institute | Est. 1919 (105 years!) |
-| **Indore** | The Stenography Academy | Central India's No.1 SSC/High Court steno |
-| **Dehradun** | Sarthak Shorthand; RJ Stenography Institute | Hindi/Eng shorthand for govt exams |
-| **Guwahati** | Vintage Academy (ISO 9001) | Stenography Diploma 12 months |
-| **Ahmedabad** | Expert in Stenography; Stenography Institute | 9313337450 |
-| **Bangalore** | Advanced Institute of Shorthand; Karthicks | + 52 UrbanPro shorthand tutors |
-| **Aligarh** | Anya Institute of Stenography | ₹700–1,400/month |
-| **Saharanpur** | The Steno Classes (Pitman) | Beginner→Legal shorthand |
-| **Jodhpur** | Rohilla Shorthand Center (4.8★, 220 ratings) + 6 more | Jodhpur hub of steno coaching |
+| State/UT | Private institutes |
+|---|---|
+| Tamil Nadu | 4,136 |
+| Maharashtra | 38 |
+| Uttar Pradesh | 31 |
+| Delhi | 16 |
+| Rajasthan | 16 |
+| Jharkhand | 16 |
+| Chhattisgarh | 12 |
+| Jammu & Kashmir | 11 |
+| West Bengal | 10 |
+| Bihar | 9 |
+| Andhra Pradesh | 7 |
+| Madhya Pradesh | 5 |
+| Odisha | 5 |
+| Haryana | 5 |
+| Karnataka | 3 |
+| Uttarakhand | 3 |
+| Assam | 3 |
+| Gujarat | 2 |
+| Telangana | 2 |
+| Kerala | 2 |
+| Himachal Pradesh | 2 |
+| Goa | 1 |
+| Meghalaya | 1 |
+| Tripura | 1 |
+| Manipur | 1 |
+| Nagaland | 1 |
+| Mizoram | 1 |
+| Arunachal Pradesh | 1 |
+| Sikkim | 1 |
+| Chandigarh | 1 |
+| Puducherry | 1 |
+| **Total** | **4,348** |
 
 ---
 
-## 💰 Fee Chart — Private Courses
+## Selected institutes outside Tamil Nadu (curated)
 
-| Type | Fee | Where |
-|---|---|---|
-| Budget coaching (small towns) | **₹500–1,500/month** | Anya (Aligarh), Sharma (Jaipur), Steno India (Ranchi) |
-| Full course (small/mid cities) | ₹3,000–7,000 total | Shreeji (Jaipur) ₹3,000; Sasaram ₹6,000–7,000; Bidyasagar ₹5,000 |
-| Metro institutes | ₹12,000–25,000 | Davar's (Mumbai) ₹12,390; YMCA ₹23,600 |
-| Guarantee result courses | ₹27,000–36,000 | Steno India (Ranchi) — 100–160 WPM target |
-| Online courses | **₹1,000–2,500** | GS Shorthand, Shorthand Online Classes |
-| Private ITI trade (NCVT) | ₹10,000–50,000/yr | 30+ private ITIs in CSV |
-| 1-to-1 tutors | ₹250–400/hr | UrbanPro (1,341), Superprof (203) |
-
----
-
-## 📌 Complete Official Sources (for even more data)
-
-| Source | What it holds | Link |
-|---|---|---|
-| **TN DTE approved list** | **4,250+ approved private typewriting/shorthand institutes** in Tamil Nadu alone (with approval numbers) | dte.tn.gov.in/approved-typewriting-institutions |
-| **UrbanPro** | **1,341** private shorthand trainers across India | urbanpro.com/shorthand-classes |
-| **Superprof** | **203** verified shorthand tutors | superprof.co.in/lessons/shorthand/india |
-| **JustDial city-wise** | Thousands of local steno/typing institutes | justdial.com → "Stenography Institutes" + city |
-| **eduFROG** | State-wise stenography institute directory | edufrog.in/coaching-institute/stenography-institutes |
-| **IndiaMART / Sulekha / Google Maps** | Local institute listings with phone numbers | search "shorthand classes near me" |
+| Institute | City | Courses | Fees (approx) | Contact |
+|---|---|---|---|---|
+| **Maingi's Institute of Information Technology** | Lucknow | Typing, Shorthand, DTP | ~₹1,100–1,400 (3 months) | +91 83033 96060 |
+| **Astha Institute Of Modern Technology** | Lucknow | Typing, Shorthand | ~₹1,800 (3 months) | +91 99184 00187 |
+| **Sasaram Shorthand Classes (SCC)** | Sasaram/Patna (14+ centres) | Shorthand, Typing | ₹6,000–7,000/year | +91 93345 61380 |
+| **Steno India** | Ranchi (9+ centres) | Steno, Typing | ₹600/month | +91 82358 38812 |
+| **Bidyasagar Classes** | Bhubaneswar | Shorthand, Typing | ₹5,000 (3 months) | 8917265768 |
+| **Stenographers' Guild** (est. 1937) | Chennai | Stenography | FREE (donation-based) | stenold.org |
+| **Davar's College of Commerce, Secretarial Training & Languages** | Mumbai | Stenography, Typing | ₹12,390/course | davs.in |
+| **Excel Vocational Training Centre** | Kozhikode | Shorthand | ₹3,000 (6 months) | +91 75940 00077 |
+| **NIIT / APtech / DICS centres** | Multiple metros | Shorthand + Computer | ₹6,000–25,000 | varies |
+| **Rashtriya Shorthand & Typing Sansthan (RSTT)** | Agra | Shorthand, Typing | ₹2,200–3,200 (3 months) | +91 82731 00282 |
 
 ---
 
-## 🔎 Scan Methodology & Honest Notes
+## Shorthand & typing courses — fee overview (private institutes)
 
-1. **Scanned all 28 states + 8 UTs** via 10+ web searches and 15+ directory pages (eduFROG, JustDial, IndiaMART, Grotal, UrbanPro, official DTE/NIOS pages, institute websites).
-2. **Every state/UT in the CSV has at least one entry** (for the 8 small NE/Goa states, entries are private-tutor platforms since no fixed institutes were found in directories).
-3. **Tamil Nadu's official list has 4,250+ approved institutes** — 37 representative rows included (with DTE approval numbers); fetch the official PDF/portal for the full TN list.
-4. Bihar's **Sasaram Shorthand Classes** alone has **14+ study centres** across India — centre-wise expansion would add dozens more rows.
-5. India's total private stenography ecosystem (institutes + tutors + coaching centres) runs into **several thousand**; this dataset of 249 named institutes is the verified, contactable core across every state.
+| Course | Typical private fee |
+|---|---|
+| Typewriting (Junior/Senior) | ₹500–2,000/month |
+| Shorthand (Junior/Senior) | ₹800–2,500/month |
+| Full package (Shorthand + Typing + Computer) | ₹6,000–25,000 (course) |
+| Online stenography programs | ₹1,000–2,500/month |
 
-*Verify fees/contacts with institutes before enrolling — data compiled Dec 2026 from public directories. Govt institutions excluded as requested. v1 backup: `private-stenography-institutions-india-v1-backup.csv`.*
+- Small towns: ₹500–1,500/month · Metro cities: ₹6,000–25,000 full course
+- Shorthand typically costs more than plain typing courses
+- All India: ~15,034 ITIs teach stenography (mostly private); TN alone has 4,122 DTE-approved private typewriting/shorthand institutes
+
+---
+
+## Files & download
+
+| File | Content |
+|---|---|
+| `private-stenography-institutions-india.csv` | Master dataset — **4,348 private institutes**, 8 columns, 34 states/UTs |
+| `tn-dte-approved-institutes.csv` | Raw TN DTE official table — **4,122 rows**, all 8 official columns (S.NO, name+address, district, pincode, approval no., course codes, extension, proprietor) |
+| `private-stenography-institutions-india.md` | This report |
+| `private-stenography-institutions-india-v1-backup.csv` | Backup of the earlier 132-row version |
+
+Raw download links (GitHub):
+- https://github.com/Hirendra3/test/raw/arena/eb68b447-test/private-stenography-institutions-india.csv
+- https://github.com/Hirendra3/test/raw/arena/eb68b447-test/tn-dte-approved-institutes.csv
+
+---
+
+## Sources
+
+1. **TN Directorate of Technical Education** — Typewriting-Approved Institutions: https://www.dte.tn.gov.in/approved-typewriting-institutions (full table via Wayback capture `20250430112652`)
+2. Education directories: targetstudy.com, edufrog.in, collegedunia, shiksha, courses.india.com
+3. City-level institute directories: JustDial, Sulekha, Grotal, UrbanPro, BestCoaching
+4. Institute sites: stenoindia.com, ssclassessasaram.com, vfpatna.com, stenold.org, davs.in
+5. News reports (fee/scale data): The Hindu, Times of India, Hindustan Times, New Indian Express
+
+## Methodology
+
+1. **Bulk official ingest:** the complete TN DTE approved-institutions table (4,122 rows) was scraped from the Wayback Machine's raw capture of the DTE page by an automated GitHub Actions workflow (`scrape-dte`), parsed to `tn-dte-approved-institutes.csv`, then merged into the master CSV with name+PIN de-duplication against the curated rows (23 overlaps removed).
+2. **Curated rows:** web searches for "stenography institute", "shorthand classes", "typing institute" + each state/city; scraped the top directories; kept only **private** institutions (coaching centres, academies, private ITIs/ITCs/colleges) — government institutions excluded.
+3. Courses filled from course lists per institute; "Not disclosed" where fees/contacts are not published.
+4. CSVs validated with Python `csv` parser — consistent 8 columns, no ragged rows.

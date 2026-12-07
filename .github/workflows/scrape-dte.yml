@@ -4,7 +4,7 @@ on:
     paths:
       - '.github/workflows/scrape-dte.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -103,3 +103,13 @@ jobs:
           path: |
             tn-dte-approved-institutes.csv
             private-stenography-institutions-india.csv
+      - name: Commit results back to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tn-dte-approved-institutes.csv private-stenography-institutions-india.csv
+          N=$(($(wc -l < tn-dte-approved-institutes.csv) - 1))
+          git commit -m "Add full TN DTE approved institutes dataset (${N} rows, auto-scraped)"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase origin/"${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
